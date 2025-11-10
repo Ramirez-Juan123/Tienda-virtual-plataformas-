@@ -1,0 +1,17 @@
+// For information on how to create your own theme, please see:
+// http://ionicframework.com/docs/theming/
+
+:root {
+	--ion-color-primary: #FF69B4;
+	--ion-color-primary-rgb: 255, 105, 180;
+	--ion-color-primary-contrast: #fff;
+	--ion-color-primary-contrast-rgb: 255, 255, 255;
+	--ion-color-primary-shade: #e55a9f;
+	--ion-color-primary-tint: #ff7ac0;
+}
+
+ion-button[color="primary"] {
+	--background: linear-gradient(135deg, #FF69B4 0%, #FFB6C1 100%);
+	--color: white;
+	--border-radius: 8px;
+}

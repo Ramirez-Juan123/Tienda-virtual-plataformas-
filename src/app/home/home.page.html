@@ -1,0 +1,79 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      TiendaLux
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onLogout()">
+        Salir
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Bienvenido a TiendaLux</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div id="container">
+    <div class="welcome-section">
+      <h2>¡Hola, {{ userName }}!</h2>
+      <p>Bienvenido a tu tienda tecnológica favorita</p>
+    </div>
+
+    <!-- Productos destacados -->
+    <div class="section-title">
+      <h3>Explora Nuestros Productos</h3>
+    </div>
+
+    <ion-card class="featured-card">
+      <ion-card-content>
+        <ion-icon name="cube" class="large-icon"></ion-icon>
+        <h4>Productos Disponibles</h4>
+        <p>Descubre nuestra amplia selección de tecnología de última generación</p>
+        <ion-button expand="block" color="primary" (click)="goToProducts()">
+          <ion-icon slot="start" name="cart"></ion-icon>
+          Ver Catálogo
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Otras opciones -->
+    <div class="section-title">
+      <h3>Más Opciones</h3>
+    </div>
+
+    <div class="options-grid">
+      <ion-card class="option-card">
+        <ion-card-content>
+          <ion-icon name="person"></ion-icon>
+          <h5>Mi Perfil</h5>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="option-card">
+        <ion-card-content>
+          <ion-icon name="heart"></ion-icon>
+          <h5>Favoritos</h5>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="option-card">
+        <ion-card-content>
+          <ion-icon name="receipt"></ion-icon>
+          <h5>Pedidos</h5>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="option-card">
+        <ion-card-content>
+          <ion-icon name="settings"></ion-icon>
+          <h5>Configuración</h5>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

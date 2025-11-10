@@ -1,0 +1,132 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Productos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="cart"></ion-icon>
+        <ion-badge *ngIf="cartCount > 0" color="danger">{{ cartCount }}</ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="products-content">
+  <!-- Barra de búsqueda -->
+  <div class="search-section">
+    <ion-searchbar
+      placeholder="Buscar productos..."
+      [(ngModel)]="searchQuery"
+      (ionChange)="onSearchChange($event)"
+      class="custom-searchbar"
+    ></ion-searchbar>
+  </div>
+
+  <!-- Segmento de categorías -->
+  <ion-segment
+    value="all"
+    (ionChange)="onCategoryChange($event)"
+    class="category-segment"
+  >
+    <ion-segment-button value="all">
+      <span>Todos</span>
+    </ion-segment-button>
+    <ion-segment-button *ngFor="let category of categories" [value]="category">
+      <span>{{ category }}</span>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Grid de productos -->
+  <div class="products-grid">
+    <ion-card
+      *ngFor="let product of filteredProducts"
+      class="product-card"
+      [class.out-of-stock]="!product.inStock"
+    >
+      <!-- Imagen del producto -->
+      <div class="product-image-container">
+        <img [src]="product.image" [alt]="product.name" class="product-image" />
+
+        <!-- Badge de descuento -->
+        <ion-badge *ngIf="product.discount" color="danger" class="discount-badge">
+          -{{ product.discount }}%
+        </ion-badge>
+
+        <!-- Botón de favorito -->
+        <button
+          class="favorite-btn"
+          (click)="toggleFavorite(product)"
+          [class.favorite-active]="isFavorite(product.id)"
+        >
+          <ion-icon name="heart"></ion-icon>
+        </button>
+
+        <!-- Overlay out of stock -->
+        <div *ngIf="!product.inStock" class="out-of-stock-overlay">
+          <span>Sin Stock</span>
+        </div>
+      </div>
+
+      <!-- Contenido de la tarjeta -->
+      <ion-card-header class="product-header">
+        <ion-card-title class="product-title">{{ product.name }}</ion-card-title>
+        <div class="rating-section">
+          <ion-icon name="star" color="warning"></ion-icon>
+          <span class="rating">{{ product.rating }}</span>
+          <span class="reviews">({{ product.reviews }})</span>
+        </div>
+      </ion-card-header>
+
+      <ion-card-content class="product-content">
+        <p class="product-description">{{ product.description }}</p>
+
+        <!-- Precios -->
+        <div class="price-section">
+          <div *ngIf="product.discount" class="price-with-discount">
+            <span class="original-price">${{ product.price }}</span>
+            <span class="discount-price">${{ getDiscountedPrice(product) | number: '1.2-2' }}</span>
+          </div>
+          <div *ngIf="!product.discount" class="price-without-discount">
+            <span class="current-price">${{ product.price }}</span>
+          </div>
+        </div>
+
+        <!-- Categoría -->
+        <div class="category-badge">
+          <ion-badge>{{ product.category }}</ion-badge>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="action-buttons">
+          <ion-button
+            expand="block"
+            fill="solid"
+            color="primary"
+            (click)="addToCart(product)"
+            [disabled]="!product.inStock"
+          >
+            <ion-icon slot="start" name="cart"></ion-icon>
+            Agregar
+          </ion-button>
+          <ion-button
+            expand="block"
+            fill="outline"
+            color="primary"
+            (click)="viewProductDetails(product)"
+          >
+            Ver Detalles
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Mensaje cuando no hay productos -->
+  <div *ngIf="filteredProducts.length === 0" class="no-products">
+    <ion-icon name="sad"></ion-icon>
+    <h2>No hay productos disponibles</h2>
+    <p>Intenta cambiar los filtros o la búsqueda</p>
+  </div>
+</ion-content>

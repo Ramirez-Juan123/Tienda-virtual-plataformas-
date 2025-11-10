@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear Cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="register-content">
+  <div class="register-container">
+    <ion-card class="register-card">
+      <ion-card-content>
+        <div class="logo-section">
+          <h1>TiendaLux</h1>
+          <p>Únete a nuestra comunidad</p>
+        </div>
+
+        <form (ngSubmit)="onRegister()">
+          <ion-input
+            label="Nombre Completo"
+            label-placement="floating"
+            fill="outline"
+            type="text"
+            placeholder="Tu nombre"
+            [(ngModel)]="name"
+            name="name"
+            required
+          ></ion-input>
+
+          <ion-input
+            label="Correo Electrónico"
+            label-placement="floating"
+            fill="outline"
+            type="email"
+            placeholder="tu@email.com"
+            [(ngModel)]="email"
+            name="email"
+            required
+          ></ion-input>
+
+          <ion-input
+            label="Contraseña"
+            label-placement="floating"
+            fill="outline"
+            type="password"
+            placeholder="••••••••"
+            [(ngModel)]="password"
+            name="password"
+            required
+          ></ion-input>
+
+          <ion-input
+            label="Confirmar Contraseña"
+            label-placement="floating"
+            fill="outline"
+            type="password"
+            placeholder="••••••••"
+            [(ngModel)]="confirmPassword"
+            name="confirmPassword"
+            required
+          ></ion-input>
+
+          <div *ngIf="errorMessage" class="error-message">
+            <ion-text color="danger">
+              <p>{{ errorMessage }}</p>
+            </ion-text>
+          </div>
+
+          <ion-button
+            expand="block"
+            type="submit"
+            [disabled]="loading"
+            class="register-button"
+          >
+            <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+            <span *ngIf="!loading">Crear Cuenta</span>
+          </ion-button>
+        </form>
+
+        <div class="divider">
+          <span>¿Ya tienes cuenta?</span>
+        </div>
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          (click)="onLoginClick()"
+          class="login-button"
+        >
+          Iniciar Sesión
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
